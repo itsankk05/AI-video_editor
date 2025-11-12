@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=70.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-editor-backend"
+version = "0.1.0"
+description = "Chat-based subtitle video editor backend"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110.0,<1.0.0",
+    "uvicorn[standard]>=0.27.0",
+    "python-multipart>=0.0.9",
+    "pydantic>=2.6.0",
+    "aiofiles>=23.2.1",
+    "moviepy>=1.0.3",
+    "langchain-core>=0.1.30",
+    "langchain-google-genai>=2.0.0",
+    "google-generativeai>=0.8.0",
+    "langgraph>=0.0.40",
+    "python-dotenv>=1.0.0",
+    "openai-whisper>=20231117",
+    "typing-extensions>=4.9.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "httpx[http2]"]
