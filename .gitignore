@@ -1,0 +1,69 @@
+# --- General workspace ---
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+*.swp
+.idea/
+.vscode/
+
+# --- Environment & secrets ---
+.env
+.env.*
+!.env.example
+!**/.env.example
+!**/.env.*.example
+
+# --- Python artifacts ---
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+coverage.xml
+htmlcov/
+
+# --- Virtual environments ---
+.venv/
+**/.venv/
+venv/
+**/venv/
+env/
+**/env/
+
+.env.example
+# --- Node/JS artifacts ---
+node_modules/
+**/node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.turbo/
+.cache/
+.parcel-cache/
+.eslintcache
+*.tsbuildinfo
+
+# --- Application storage/output ---
+storage/uploads/
+storage/sessions/
+storage/cache/
+storage/tmp/
+
+# --- Audio/video/ML assets ---
+media/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.mkv
+*.webm
+*.pt
+*.bin
+*.onnx
+*.ckpt

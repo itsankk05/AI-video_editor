@@ -4,9 +4,9 @@ import os
 from pathlib import Path
 from typing import List
 
-from dotenv import load_dotenv
+# from dotenv import load_dotenv
 
-load_dotenv()
+# load_dotenv()
 WHISPER_MODEL = "base"
 AUTO_TRANSCRIBE = "true"
 

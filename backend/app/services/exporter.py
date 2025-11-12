@@ -76,6 +76,16 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     return header.format(styles="\n".join(styles or ["Style: Default,Arial,42,&H00FFFFFF,&H000000FF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,2,2,2,10,10,10,1"]), events="\n".join(events))
 
 
+def _escape_filter_path(path: Path) -> str:
+    """
+    Escape troublesome characters (colon, quote, comma) for ffmpeg filter args.
+    """
+    value = path.as_posix()
+    for char in (":", "'", ","):
+        value = value.replace(char, f"\\{char}")
+    return value
+
+
 def burn_subtitles(video_path: Path, segments: List[SubtitleSegment], output_dir: Path) -> Path:
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
@@ -89,13 +99,14 @@ def burn_subtitles(video_path: Path, segments: List[SubtitleSegment], output_dir
         ass_file.write(payload)
         ass_path = Path(ass_file.name)
     try:
+        filter_arg = f"subtitles=filename='{_escape_filter_path(ass_path)}'"
         cmd = [
             "ffmpeg",
             "-y",
             "-i",
             str(video_path),
             "-vf",
-            f"subtitles={ass_path.as_posix()}",
+            filter_arg,
             "-c:a",
             "copy",
             str(target),
